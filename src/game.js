@@ -38,7 +38,7 @@ export function getAvailableMoves(board) {
 
 export function makeMove(board, index, player) {
   if (!Array.isArray(board) || board.length !== 9) throw new TypeError("Board must contain exactly 9 cells.");
-  if (player !== HUMAN && player !== AI) throw new TypeError("Player must be X or O.");
+  if (player !== HUMAN && player !== AI) return null;
   if (!Number.isInteger(index) || index < 0 || index > 8) return null;
   if (getGameState(board).status !== "playing" || board[index] !== EMPTY) return null;
   const next = board.slice();
