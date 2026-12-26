@@ -1,0 +1,15 @@
+{
+  "name": "tactix-tic-tac-toe",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A polished browser Tic-Tac-Toe game with a Minimax AI opponent.",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

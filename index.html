@@ -1,28 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tic Tac Toe - Single Player</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="TACTIX — a polished Tic-Tac-Toe game with an unbeatable Minimax AI, local multiplayer, and a clean responsive interface.">
+  <title>TACTIX — Tic-Tac-Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles.css">
+  <script type="module" src="./src/app.js"></script>
 </head>
 <body>
-  <div class="container">
-    <h1>Tic Tac Toe</h1>
-    <div class="board" id="board"></div>
-    <div class="status" id="status">Player X's turn</div>
-    <button class="new-game-btn" onclick="resetGame()">🎮 New Game</button>
-  </div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="TACTIX home"><span class="brand-mark">T</span><span>TACTIX<span class="brand-dot">.</span></span></a>
+      <span class="version-tag">V2.0 · CLASSIC MODE</span>
+    </header>
 
-  <!-- Created by link -->
-  <footer>
-    <p>Created by <a href="https://pehesara-technic-sl.blogspot.com" target="_blank">Pehesara Technic</a></p>
-  </footer>
-  <!-- Sound effects -->
-  <audio id="move-sound" src="move.mp3"></audio>
-  <audio id="win-sound" src="win.mp3"></audio>
-  <audio id="draw-sound" src="draw.mp3"></audio>
+    <section class="intro">
+      <p class="eyebrow"><span class="eyebrow-line"></span> THE CLASSIC, REIMAGINED</p>
+      <h1>Make your <span>move.</span></h1>
+      <p class="intro-copy">A little strategy goes a long way. Challenge the machine or a friend.</p>
+    </section>
 
-  <script src="script.js"></script>
+    <section class="game-layout" aria-label="Tic-Tac-Toe game">
+      <aside class="side-panel">
+        <div class="panel-heading"><span class="section-kicker">01 / GAME MODE</span><span class="live-indicator">READY</span></div>
+        <div class="mode-switch" role="group" aria-label="Game mode">
+          <button class="mode-button is-active" id="mode-ai" type="button" aria-pressed="true">VS COMPUTER</button>
+          <button class="mode-button" id="mode-local" type="button" aria-pressed="false">2 PLAYERS</button>
+        </div>
+
+        <div class="control-group" id="difficulty-group">
+          <label for="difficulty">AI DIFFICULTY</label>
+          <select id="difficulty">
+            <option value="easy">Easy · Relaxed</option>
+            <option value="medium" selected>Medium · Tactical</option>
+            <option value="hard">Hard · Unbeatable</option>
+          </select>
+        </div>
+
+        <div class="divider"></div>
+        <div class="panel-heading score-heading"><span class="section-kicker">02 / SCOREBOARD</span><button class="text-button" id="reset-score" type="button">RESET</button></div>
+        <div class="score-grid">
+          <div class="score-card score-x"><span class="score-symbol">X</span><span class="score-label" id="score-x-label">YOU</span><strong id="score-x">0</strong></div>
+          <div class="score-card score-draw"><span class="score-symbol">=</span><span class="score-label">DRAWS</span><strong id="score-draw">0</strong></div>
+          <div class="score-card score-o"><span class="score-symbol">O</span><span class="score-label" id="score-o-label">AI</span><strong id="score-o">0</strong></div>
+        </div>
+        <div class="tip-card"><span class="tip-icon">✦</span><div><strong>Quick tip</strong><p id="tip-text">Take the centre when it's available. It gives you the most winning paths.</p></div></div>
+      </aside>
+
+      <section class="board-panel">
+        <div class="board-topline"><span class="section-kicker">YOUR ARENA</span><span class="round-label" id="round-label">ROUND 01</span></div>
+        <div class="turn-banner" id="status" role="status" aria-live="polite"><span class="turn-pulse"></span><span id="status-text">Your turn — make a move</span></div>
+        <div class="board" id="board" role="group" aria-label="Tic-Tac-Toe board">
+          <button class="cell" type="button" data-index="0" aria-label="Empty cell 1"></button>
+          <button class="cell" type="button" data-index="1" aria-label="Empty cell 2"></button>
+          <button class="cell" type="button" data-index="2" aria-label="Empty cell 3"></button>
+          <button class="cell" type="button" data-index="3" aria-label="Empty cell 4"></button>
+          <button class="cell" type="button" data-index="4" aria-label="Empty cell 5"></button>
+          <button class="cell" type="button" data-index="5" aria-label="Empty cell 6"></button>
+          <button class="cell" type="button" data-index="6" aria-label="Empty cell 7"></button>
+          <button class="cell" type="button" data-index="7" aria-label="Empty cell 8"></button>
+          <button class="cell" type="button" data-index="8" aria-label="Empty cell 9"></button>
+        </div>
+        <div class="board-footer"><span><kbd>1</kbd>–<kbd>9</kbd> QUICK PLAY</span><span>FIRST TO THREE? <b>YOUR CALL.</b></span></div>
+        <button class="new-game-button" id="new-game" type="button"><span>↻</span> NEW ROUND</button>
+      </section>
+    </section>
+
+    <footer class="footer"><span>BUILT FOR THE LOVE OF THE GAME.</span><span>NO TRACKING · NO ADS · JUST TACTICS.</span></footer>
+  </main>
 </body>
 </html>
