@@ -3,6 +3,8 @@ import { getAIMove } from "./ai.js";
 
 const $ = (selector) => document.querySelector(selector);
 const cells = [...document.querySelectorAll(".cell")];
+let aiTimer = null;
+
 const state = {
   board: createBoard(),
   mode: "ai",
@@ -80,7 +82,9 @@ function play(index) {
   state.locked = true;
   announce("AI is thinking…");
   render();
-  window.setTimeout(() => {
+  aiTimer = window.setTimeout(() => {
+    aiTimer = null;
+    if (state.mode !== "ai" || getGameState(state.board).status !== "playing") return;
     const move = getAIMove(state.board, state.difficulty);
     if (move !== null) state.board = makeMove(state.board, move, AI);
     state.locked = false;
@@ -90,6 +94,10 @@ function play(index) {
 }
 
 function newRound() {
+  if (aiTimer !== null) {
+    window.clearTimeout(aiTimer);
+    aiTimer = null;
+  }
   state.board = createBoard();
   state.currentPlayer = HUMAN;
   state.locked = false;
